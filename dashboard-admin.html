@@ -1,0 +1,661 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Console | Jetly Private Aviation</title>
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+    
+    <!-- FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <!-- Bootstrap -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- CSS -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="dashboard-body">
+    <!-- Sidebar Overlay Backdrop for Mobile -->
+    <div class="dash-sidebar-overlay" id="sidebarOverlay" onclick="toggleSidebar()"></div>
+    
+    <div class="dashboard-wrapper">
+        <!-- Sidebar -->
+        <aside class="dash-sidebar" id="dashSidebar">
+            <button class="dash-sidebar-close d-lg-none" onclick="toggleSidebar()"><i class="fa-solid fa-xmark"></i></button>
+            <div class="dash-brand">
+                <a href="index.html">
+                    <img src="stackly-logo golden.webp" alt="Jetly">
+                </a>
+            </div>
+            
+            <ul class="dash-nav">
+                <li><a href="#" class="dash-tab-link active" data-target="section-overview"><i class="fa-solid fa-chart-pie"></i> Overview</a></li>
+                <li><a href="#" class="dash-tab-link" data-target="section-live"><i class="fa-solid fa-plane-up"></i> Live Flights</a></li>
+                <li><a href="#" class="dash-tab-link" data-target="section-clients"><i class="fa-solid fa-users-gear"></i> Client Accounts</a></li>
+                <li><a href="#" class="dash-tab-link" data-target="section-bookings"><i class="fa-solid fa-file-signature"></i> Bookings</a></li>
+                <li><a href="#" class="dash-tab-link" data-target="section-fleet"><i class="fa-solid fa-plane"></i> Fleet Mgmt</a></li>
+                <li><a href="#" class="dash-tab-link" data-target="section-admin"><i class="fa-solid fa-shield-halved"></i> System Admin</a></li>
+                <li style="margin-top:40px;"><a href="login.html" onclick="localStorage.removeItem('jetly_email');"><i class="fa-solid fa-right-from-bracket"></i> Sign Out</a></li>
+            </ul>
+            
+            <div class="dash-user-profile">
+                <div class="dash-avatar" id="dashAvatarInitials" style="background:#fff;">SA</div>
+                <div class="dash-user-info">
+                    <h6 id="dashUserName">System Admin</h6>
+                    <span id="dashUserEmail" style="color:#28a745;">Online</span>
+                </div>
+            </div>
+        </aside>
+ 
+        <!-- Main Content -->
+        <main class="dash-main">
+            <!-- Topbar -->
+            <header class="dash-topbar gsap-dash-item">
+                <div class="d-flex align-items-center gap-3">
+                    <button class="dash-mobile-toggler" onclick="toggleSidebar()">
+                        <i class="fa-solid fa-bars"></i>
+                    </button>
+                    <div class="dash-page-title">
+                        <h2 id="pageTitleHeading">Admin Command Center</h2>
+                        <p id="pageTitleDesc">Global fleet status and operations overview.</p>
+                    </div>
+                </div>
+                
+                <div class="dash-top-actions">
+                    <a href="#" class="dash-icon-btn">
+                        <i class="fa-solid fa-triangle-exclamation"></i>
+                    </a>
+                    <a href="#" class="dash-icon-btn">
+                        <i class="fa-solid fa-gear"></i>
+                    </a>
+                </div>
+            </header>
+
+            <!-- SECTION: OVERVIEW -->
+            <div id="section-overview" class="dash-section active">
+                
+                <!-- Live Operational Ticker -->
+                <div class="alert-ticker-container gsap-dash-item">
+                    <div class="alert-pulse-dot"></div>
+                    <div class="alert-ticker-title">Ops Broadcast</div>
+                    <div class="alert-ticker-content">
+                        <div class="alert-ticker-text">
+                            [DISPATCH] High-altitude turbulence forecast over Greenland airspace. Re-routing transatlantic flights. &bull; [FLEET] Gulfstream N188JT has reached cruise altitude flight level 410. &bull; [MAINTENANCE] Citations N200CX inspection window closing in 4 hours. &bull; [SYSTEM] Dynamic pricing engine adjusted +2.5% for European sectors.
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row g-4 dash-stat-row">
+                    <div class="col-lg-3 col-md-6 gsap-dash-item">
+                        <div class="dash-card">
+                            <div class="dash-card-header">
+                                <h4 class="dash-card-title"><i class="fa-solid fa-plane-circle-check"></i> Airborne</h4>
+                            </div>
+                            <div class="dash-stat-val counter">14</div>
+                            <span class="dash-stat-label">Active Flights</span>
+                        </div>
+                    </div>
+                    <div class="col-lg-3 col-md-6 gsap-dash-item">
+                        <div class="dash-card">
+                            <div class="dash-card-header">
+                                <h4 class="dash-card-title"><i class="fa-solid fa-file-contract"></i> Pending</h4>
+                            </div>
+                            <div class="dash-stat-val counter">28</div>
+                            <span class="dash-stat-label">Booking Requests</span>
+                        </div>
+                    </div>
+                    <div class="col-lg-3 col-md-6 gsap-dash-item">
+                        <div class="dash-card">
+                            <div class="dash-card-header">
+                                <h4 class="dash-card-title"><i class="fa-solid fa-users"></i> Clients</h4>
+                            </div>
+                            <div class="dash-stat-val counter">492</div>
+                            <span class="dash-stat-label">Active Corporate Users</span>
+                        </div>
+                    </div>
+                    <div class="col-lg-3 col-md-6 gsap-dash-item">
+                        <div class="dash-card">
+                            <div class="dash-card-header">
+                                <h4 class="dash-card-title"><i class="fa-solid fa-chart-line"></i> Revenue</h4>
+                            </div>
+                            <div class="dash-stat-val">$<span class="counter">3.4</span>M</div>
+                            <span class="dash-stat-label">YTD Gross</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row g-4 mb-4 admin-charts-row">
+                    <!-- Weekly Volume Bar Chart -->
+                    <div class="col-lg-8 gsap-dash-item">
+                        <div class="dash-card chart-card">
+                            <div class="dash-card-header">
+                                <h4 class="dash-card-title"><i class="fa-solid fa-chart-simple"></i> Weekly Charter Volume</h4>
+                                <span style="font-size: 11px; color: var(--dash-text);">Completed flights per day</span>
+                            </div>
+                            <div class="bar-chart-container">
+                                <div class="chart-bar-wrapper">
+                                    <div class="chart-bar" data-height="65%"><div class="chart-bar-tooltip">13 Flights</div></div>
+                                    <span class="chart-bar-label">Mon</span>
+                                </div>
+                                <div class="chart-bar-wrapper">
+                                    <div class="chart-bar" data-height="80%"><div class="chart-bar-tooltip">16 Flights</div></div>
+                                    <span class="chart-bar-label">Tue</span>
+                                </div>
+                                <div class="chart-bar-wrapper">
+                                    <div class="chart-bar" data-height="45%"><div class="chart-bar-tooltip">9 Flights</div></div>
+                                    <span class="chart-bar-label">Wed</span>
+                                </div>
+                                <div class="chart-bar-wrapper">
+                                    <div class="chart-bar" data-height="95%"><div class="chart-bar-tooltip">19 Flights</div></div>
+                                    <span class="chart-bar-label">Thu</span>
+                                </div>
+                                <div class="chart-bar-wrapper">
+                                    <div class="chart-bar" data-height="70%"><div class="chart-bar-tooltip">14 Flights</div></div>
+                                    <span class="chart-bar-label">Fri</span>
+                                </div>
+                                <div class="chart-bar-wrapper">
+                                    <div class="chart-bar" data-height="85%"><div class="chart-bar-tooltip">17 Flights</div></div>
+                                    <span class="chart-bar-label">Sat</span>
+                                </div>
+                                <div class="chart-bar-wrapper">
+                                    <div class="chart-bar" data-height="50%"><div class="chart-bar-tooltip">10 Flights</div></div>
+                                    <span class="chart-bar-label">Sun</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Fleet Utilization Circle Gauge -->
+                    <div class="col-lg-4 gsap-dash-item">
+                        <div class="dash-card">
+                            <div class="dash-card-header">
+                                <h4 class="dash-card-title"><i class="fa-solid fa-gauge-high"></i> Fleet Status</h4>
+                            </div>
+                            <div class="gauge-container">
+                                <div class="gauge-box">
+                                    <svg class="gauge-svg">
+                                        <circle class="gauge-bg-circle" cx="60" cy="60" r="50"></circle>
+                                        <circle class="gauge-fill-circle" id="utilizationGauge" cx="60" cy="60" r="50"></circle>
+                                    </svg>
+                                    <div class="gauge-percentage" id="utilizationPct">0%</div>
+                                    <div class="gauge-title">In-Service Ratio</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row g-4 mb-4">
+                    <!-- Fleet Operations Status Hub -->
+                    <div class="col-lg-6 gsap-dash-item">
+                        <div class="dash-card">
+                            <div class="dash-card-header mb-4">
+                                <h4 class="dash-card-title"><i class="fa-solid fa-circle-nodes"></i> Operational Hub</h4>
+                                <span style="font-size:11px; color:var(--dash-text);">Jet Dispatch Readiness</span>
+                            </div>
+                            <div class="fleet-indicator-list">
+                                <div class="fleet-indicator-item">
+                                    <span class="fleet-indicator-name">N188JT (Gulfstream G650)</span>
+                                    <div class="fleet-indicator-status">
+                                        <span class="status-pill airborne"></span>
+                                        <span style="color:var(--dash-gold);">En-Route LHR</span>
+                                    </div>
+                                </div>
+                                <div class="fleet-indicator-item">
+                                    <span class="fleet-indicator-name">N900GL (Global 7500)</span>
+                                    <div class="fleet-indicator-status">
+                                        <span class="status-pill ready"></span>
+                                        <span style="color:#28a745;">Ready (JFK Hangar)</span>
+                                    </div>
+                                </div>
+                                <div class="fleet-indicator-item">
+                                    <span class="fleet-indicator-name">N200CX (Citation X)</span>
+                                    <div class="fleet-indicator-status">
+                                        <span class="status-pill maintenance"></span>
+                                        <span style="color:#ffc107;">C-Check Service</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Instant Action Switch Console -->
+                    <div class="col-lg-6 gsap-dash-item">
+                        <div class="dash-card">
+                            <div class="dash-card-header mb-4">
+                                <h4 class="dash-card-title"><i class="fa-solid fa-sliders"></i> Operations Control</h4>
+                                <span style="font-size:11px; color:var(--dash-text);">System overrides</span>
+                            </div>
+                            <div class="action-console-grid">
+                                <div class="console-action-box">
+                                    <div class="console-action-info">
+                                        <h5>Dynamic Pricing</h5>
+                                        <span>Auto fuel adjustment</span>
+                                    </div>
+                                    <label class="switch-control">
+                                        <input type="checkbox" checked onchange="window.location.href='404.html'">
+                                        <span class="switch-slider"></span>
+                                    </label>
+                                </div>
+                                <div class="console-action-box">
+                                    <div class="console-action-info">
+                                        <h5>Weather Routing</h5>
+                                        <span>Reroute flight dispatch</span>
+                                    </div>
+                                    <label class="switch-control">
+                                        <input type="checkbox" checked onchange="window.location.href='404.html'">
+                                        <span class="switch-slider"></span>
+                                    </label>
+                                </div>
+                                <div class="console-action-box">
+                                    <div class="console-action-info">
+                                        <h5>SMS Dispatch</h5>
+                                        <span>SMS alerts to crews</span>
+                                    </div>
+                                    <label class="switch-control">
+                                        <input type="checkbox" onchange="window.location.href='404.html'">
+                                        <span class="switch-slider"></span>
+                                    </label>
+                                </div>
+                                <div class="console-action-box">
+                                    <div class="console-action-info">
+                                        <h5>Client Auto-Confirm</h5>
+                                        <span>Bypass manual approvals</span>
+                                    </div>
+                                    <label class="switch-control">
+                                        <input type="checkbox" onchange="window.location.href='404.html'">
+                                        <span class="switch-slider"></span>
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SECTION: LIVE FLIGHTS -->
+            <div id="section-live" class="dash-section" style="display: none;">
+                <div class="row g-4 mb-4">
+                    <div class="col-lg-12 gsap-dash-item">
+                        <div class="dash-card">
+                            <div class="dash-card-header mb-4">
+                                <h4 class="dash-card-title"><i class="fa-solid fa-radar"></i> Live Fleet Tracker</h4>
+                            </div>
+                            
+                            <div class="dash-table-wrapper">
+                                <table class="dash-table">
+                                    <thead>
+                                        <tr>
+                                            <th>Call Sign</th>
+                                            <th>Aircraft</th>
+                                            <th>Origin</th>
+                                            <th>Destination</th>
+                                            <th>ETA</th>
+                                            <th>Status</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td><strong>N188JT</strong></td>
+                                            <td>Gulfstream G650</td>
+                                            <td>JFK (New York)</td>
+                                            <td>LHR (London)</td>
+                                            <td>02:45 H</td>
+                                            <td><span class="status-badge status-active">In Air</span></td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>N450CX</strong></td>
+                                            <td>Citation X</td>
+                                            <td>GVA (Geneva)</td>
+                                            <td>LBG (Paris)</td>
+                                            <td>00:30 H</td>
+                                            <td><span class="status-badge status-active">In Air</span></td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>N900GL</strong></td>
+                                            <td>Global 7500</td>
+                                            <td>DXB (Dubai)</td>
+                                            <td>SIN (Singapore)</td>
+                                            <td>04:15 H</td>
+                                            <td><span class="status-badge status-active">In Air</span></td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SECTION: CLIENT ACCOUNTS -->
+            <div id="section-clients" class="dash-section" style="display: none;">
+                <div class="row gsap-dash-item">
+                    <div class="col-12">
+                        <div class="dash-card">
+                            <div class="dash-card-header mb-4">
+                                <h4 class="dash-card-title"><i class="fa-solid fa-users-gear"></i> Manage Clients</h4>
+                                <button class="dash-btn" onclick="window.location.href='404.html'">Add New Client</button>
+                            </div>
+                            <div class="dash-table-wrapper">
+                                <table class="dash-table">
+                                    <thead>
+                                        <tr>
+                                            <th>Client Name</th>
+                                            <th>Email</th>
+                                            <th>Tier</th>
+                                            <th>Total Flights</th>
+                                            <th>Actions</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td>Stark Industries</td>
+                                            <td>admin@stark.com</td>
+                                            <td><span class="status-badge status-confirmed">Platinum</span></td>
+                                            <td>142</td>
+                                            <td><button class="dash-btn dash-btn-outline" onclick="window.location.href='404.html'">View</button></td>
+                                        </tr>
+                                        <tr>
+                                            <td>Wayne Enterprises</td>
+                                            <td>ceo@wayne.com</td>
+                                            <td><span class="status-badge status-confirmed">Platinum</span></td>
+                                            <td>89</td>
+                                            <td><button class="dash-btn dash-btn-outline" onclick="window.location.href='404.html'">View</button></td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SECTION: BOOKINGS -->
+            <div id="section-bookings" class="dash-section" style="display: none;">
+                <div class="row gsap-dash-item">
+                    <div class="col-12">
+                        <div class="dash-card">
+                            <div class="dash-card-header mb-4">
+                                <h4 class="dash-card-title"><i class="fa-solid fa-clipboard-list"></i> Pending Approvals</h4>
+                            </div>
+                            
+                            <div class="dash-table-wrapper">
+                                <table class="dash-table" id="bookingTable">
+                                    <thead>
+                                        <tr>
+                                            <th>Client</th>
+                                            <th>Route</th>
+                                            <th>Requested Date</th>
+                                            <th>Status</th>
+                                            <th>Actions</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td><strong>Stark Industries</strong></td>
+                                            <td>LAX → JFK</td>
+                                            <td>Oct 28, 2026</td>
+                                            <td><span class="status-badge status-pending">Pending Review</span></td>
+                                            <td>
+                                                <button class="dash-btn" style="padding:6px 12px; font-size:11px;" onclick="this.closest('tr').querySelector('.status-badge').className='status-badge status-confirmed'; this.closest('tr').querySelector('.status-badge').innerText='Approved'; ">Assign Aircraft</button>
+                                                <button class="dash-btn dash-btn-outline" style="padding:6px 12px; font-size:11px; margin-left:10px;" onclick="this.closest('tr').remove();">Reject</button>
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>Wayne Enterprises</strong></td>
+                                            <td>GVA → LHR</td>
+                                            <td>Nov 02, 2026</td>
+                                            <td><span class="status-badge status-pending">Pending Review</span></td>
+                                            <td>
+                                                <button class="dash-btn" style="padding:6px 12px; font-size:11px;" onclick="this.closest('tr').querySelector('.status-badge').className='status-badge status-confirmed'; this.closest('tr').querySelector('.status-badge').innerText='Approved'; ">Assign Aircraft</button>
+                                                <button class="dash-btn dash-btn-outline" style="padding:6px 12px; font-size:11px; margin-left:10px;" onclick="this.closest('tr').remove();">Reject</button>
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>Oscorp</strong></td>
+                                            <td>MIA → TEB</td>
+                                            <td>Nov 15, 2026</td>
+                                            <td><span class="status-badge status-pending">Pending Review</span></td>
+                                            <td>
+                                                <button class="dash-btn" style="padding:6px 12px; font-size:11px;" onclick="this.closest('tr').querySelector('.status-badge').className='status-badge status-confirmed'; this.closest('tr').querySelector('.status-badge').innerText='Approved'; ">Assign Aircraft</button>
+                                                <button class="dash-btn dash-btn-outline" style="padding:6px 12px; font-size:11px; margin-left:10px;" onclick="this.closest('tr').remove();">Reject</button>
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- SECTION: FLEET MGMT -->
+            <div id="section-fleet" class="dash-section" style="display: none;">
+                <div class="row gsap-dash-item">
+                    <div class="col-12">
+                        <div class="dash-card">
+                            <div class="dash-card-header mb-4">
+                                <h4 class="dash-card-title"><i class="fa-solid fa-plane"></i> Fleet Management</h4>
+                            </div>
+                            <div class="dash-table-wrapper">
+                                <table class="dash-table">
+                                    <thead>
+                                        <tr>
+                                            <th>Aircraft</th>
+                                            <th>Tail Number</th>
+                                            <th>Location</th>
+                                            <th>Status</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td>Gulfstream G650</td>
+                                            <td>N188JT</td>
+                                            <td>In Air (To LHR)</td>
+                                            <td><span class="status-badge status-active">Active</span></td>
+                                        </tr>
+                                        <tr>
+                                            <td>Global 7500</td>
+                                            <td>N900GL</td>
+                                            <td>In Air (To SIN)</td>
+                                            <td><span class="status-badge status-active">Active</span></td>
+                                        </tr>
+                                        <tr>
+                                            <td>Citation X</td>
+                                            <td>N200CX</td>
+                                            <td>Hangar (JFK)</td>
+                                            <td><span class="status-badge status-pending">Maintenance</span></td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SECTION: ADMIN -->
+            <div id="section-admin" class="dash-section" style="display: none;">
+                <div class="row gsap-dash-item">
+                    <div class="col-12">
+                        <div class="dash-card">
+                            <div class="dash-card-header mb-4">
+                                <h4 class="dash-card-title"><i class="fa-solid fa-shield-halved"></i> System Admin Settings</h4>
+                            </div>
+                            <p style="color:var(--dash-text);">Configure global pricing logic and API integrations here.</p>
+                            <form onsubmit="event.preventDefault(); window.location.href='404.html';">
+                                <div class="mb-4">
+                                    <label for="fuelMultiplier" style="display:block; font-size:12px; font-weight:700; text-transform:uppercase; letter-spacing:0.8px; color:var(--dash-gold); margin-bottom:8px;">Global Fuel Surcharge Multiplier</label>
+                                    <input type="text" id="fuelMultiplier" class="form-control" style="background:rgba(255,255,255,0.06) !important; border:1px solid rgba(255,255,255,0.15); border-radius:14px; height:52px; color:#fff !important; font-size:14px; padding:0 16px;" value="1.15">
+                                </div>
+                                <button type="submit" class="dash-btn" style="padding:15px 30px; letter-spacing:1px;">UPDATE CONFIG</button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </main>
+    </div>
+
+    <!-- GSAP Scripts -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script>
+        function toggleSidebar() {
+            const sidebar = document.getElementById('dashSidebar');
+            const overlay = document.getElementById('sidebarOverlay');
+            if (sidebar && overlay) {
+                sidebar.classList.toggle('active');
+                overlay.classList.toggle('active');
+            }
+        }
+        function closeSidebar() {
+            const sidebar = document.getElementById('dashSidebar');
+            const overlay = document.getElementById('sidebarOverlay');
+            if (sidebar && overlay) {
+                sidebar.classList.remove('active');
+                overlay.classList.remove('active');
+            }
+        }
+
+        document.addEventListener("DOMContentLoaded", () => {
+            // Load Admin Profile Data
+            const storedEmail = localStorage.getItem('jetly_email') || 'admin@jetly.com';
+            let storedName = localStorage.getItem('jetly_name');
+            if(!storedName || storedName === '') {
+                storedName = storedEmail.split('@')[0];
+                storedName = storedName.charAt(0).toUpperCase() + storedName.slice(1);
+            }
+            
+            document.getElementById('dashUserName').innerText = storedName;
+            
+            // Note: Admin email acts as secondary subtitle
+            document.getElementById('dashUserEmail').innerHTML = `<i class="fa-solid fa-circle" style="font-size:8px; margin-right:5px;"></i> ${storedEmail}`;
+            document.getElementById('dashAvatarInitials').innerText = storedName.charAt(0).toUpperCase();
+
+            // Trigger GSAP Stagger Animation & Admin Analytics
+            const animateItems = () => {
+                // Main Stagger
+                gsap.fromTo(".dash-section.active .gsap-dash-item", 
+                    { opacity: 0, y: 20 },
+                    { opacity: 1, y: 0, duration: 0.6, stagger: 0.1, ease: "power3.out" }
+                );
+
+                // Check if overview is active to trigger charts
+                const overviewSection = document.getElementById('section-overview');
+                if (overviewSection && overviewSection.classList.contains('active')) {
+                    // Bar Chart height animation
+                    const bars = document.querySelectorAll('.chart-bar');
+                    bars.forEach(bar => {
+                        const targetHeight = bar.getAttribute('data-height');
+                        gsap.fromTo(bar, 
+                            { height: "0%" },
+                            { height: targetHeight, duration: 1.2, ease: "power2.out", delay: 0.3 }
+                        );
+                    });
+
+                    // Gauge radial animation
+                    const gaugeFill = document.getElementById('utilizationGauge');
+                    const gaugePctText = document.getElementById('utilizationPct');
+                    if (gaugeFill && gaugePctText) {
+                        const targetPct = 85;
+                        const circumference = 314;
+                        const offset = circumference - (circumference * targetPct / 100);
+                        
+                        gsap.fromTo(gaugeFill, 
+                            { strokeDashoffset: circumference },
+                            { strokeDashoffset: offset, duration: 1.5, ease: "power2.out", delay: 0.4 }
+                        );
+
+                        // Percent counter
+                        let pctObj = { val: 0 };
+                        gsap.to(pctObj, {
+                            val: targetPct,
+                            duration: 1.5,
+                            ease: "power2.out",
+                            delay: 0.4,
+                            onUpdate: () => {
+                                gaugePctText.innerText = Math.round(pctObj.val) + "%";
+                            }
+                        });
+                    }
+                }
+            };
+            gsap.fromTo(".dash-topbar", 
+                { opacity: 0, y: 20 },
+                { opacity: 1, y: 0, duration: 0.6, ease: "power3.out" }
+            );
+            animateItems();
+
+            // Simple counter animation for stats
+            const counters = document.querySelectorAll('.counter');
+            counters.forEach(counter => {
+                const target = +counter.innerText;
+                gsap.fromTo(counter, 
+                    { innerText: 0 },
+                    {
+                        innerText: target,
+                        duration: 2,
+                        snap: { innerText: 1 },
+                        ease: "power1.out",
+                        delay: 0.5
+                    }
+                );
+            });
+
+            // Handle Sidebar Tab Routing
+            const links = document.querySelectorAll('.dash-tab-link');
+            const sections = document.querySelectorAll('.dash-section');
+            const titleHeading = document.getElementById('pageTitleHeading');
+            const titleDesc = document.getElementById('pageTitleDesc');
+
+            const sectionData = {
+                'section-overview': { title: 'Admin Command Center', desc: 'Global fleet status and operations overview.' },
+                'section-live': { title: 'Live Flights', desc: 'Real-time tracking of airborne fleet.' },
+                'section-clients': { title: 'Client Accounts', desc: 'Manage corporate accounts and tiers.' },
+                'section-bookings': { title: 'Bookings', desc: 'Review and approve charter requests.' },
+                'section-fleet': { title: 'Fleet Management', desc: 'Monitor aircraft maintenance and readiness.' },
+                'section-admin': { title: 'System Settings', desc: 'Configure global portal parameters.' }
+            };
+
+            links.forEach(link => {
+                link.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    
+                    // Update Active Link
+                    links.forEach(l => l.classList.remove('active'));
+                    link.classList.add('active');
+
+                    // Switch Section
+                    const targetId = link.getAttribute('data-target');
+                    sections.forEach(sec => {
+                        sec.style.display = 'none';
+                        sec.classList.remove('active');
+                    });
+                    
+                    const targetSection = document.getElementById(targetId);
+                    targetSection.style.display = 'block';
+                    targetSection.classList.add('active');
+
+                    // Update Title
+                    if(sectionData[targetId]) {
+                        titleHeading.innerText = sectionData[targetId].title;
+                        titleDesc.innerText = sectionData[targetId].desc;
+                    }
+
+                    // Re-trigger Animation
+                    animateItems();
+                    
+                    // Close mobile sidebar if open
+                    closeSidebar();
+                });
+            });
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,797 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Client Portal | Jetly Private Aviation</title>
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+    
+    <!-- FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <!-- Bootstrap -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- CSS -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="dashboard-body">
+    <!-- Sidebar Overlay Backdrop for Mobile -->
+    <div class="dash-sidebar-overlay" id="sidebarOverlay" onclick="toggleSidebar()"></div>
+    
+    <div class="dashboard-wrapper">
+        <!-- Sidebar -->
+        <aside class="dash-sidebar" id="dashSidebar">
+            <button class="dash-sidebar-close d-lg-none" onclick="toggleSidebar()"><i class="fa-solid fa-xmark"></i></button>
+            <div class="dash-brand">
+                <a href="index.html">
+                    <img src="stackly-logo golden.webp" alt="Jetly">
+                </a>
+            </div>
+            
+            <ul class="dash-nav">
+                <li><a href="#" class="dash-tab-link active" data-target="section-dashboard"><i class="fa-solid fa-gauge-high"></i> Dashboard</a></li>
+                <li><a href="#" class="dash-tab-link" data-target="section-flights"><i class="fa-solid fa-plane-departure"></i> My Flights</a></li>
+                <li><a href="#" class="dash-tab-link" data-target="section-book"><i class="fa-solid fa-calendar-check"></i> Book Charter</a></li>
+                <li><a href="#" class="dash-tab-link" data-target="section-invoices"><i class="fa-solid fa-file-invoice"></i> Invoices</a></li>
+                <li><a href="#" class="dash-tab-link" data-target="section-concierge"><i class="fa-solid fa-concierge-bell"></i> Concierge</a></li>
+                <li><a href="#" class="dash-tab-link" data-target="section-settings"><i class="fa-solid fa-gear"></i> Settings</a></li>
+                <li style="margin-top:40px;"><a href="login.html" onclick="localStorage.removeItem('jetly_email');"><i class="fa-solid fa-right-from-bracket"></i> Sign Out</a></li>
+            </ul>
+            
+            <div class="dash-user-profile">
+                <div class="dash-avatar" id="dashAvatarInitials">U</div>
+                <div class="dash-user-info">
+                    <h6 id="dashUserName">Corporate User</h6>
+                    <span id="dashUserEmail">Platinum Tier</span>
+                </div>
+            </div>
+        </aside>
+ 
+        <!-- Main Content -->
+        <main class="dash-main">
+            <!-- Topbar -->
+            <header class="dash-topbar gsap-dash-item">
+                <div class="d-flex align-items-center gap-3">
+                    <button class="dash-mobile-toggler" onclick="toggleSidebar()">
+                        <i class="fa-solid fa-bars"></i>
+                    </button>
+                    <div class="dash-page-title">
+                        <h2 id="pageTitleHeading">Client Portal</h2>
+                        <p id="pageTitleDesc">Welcome back to your private aviation command center.</p>
+                    </div>
+                </div>
+                
+                <div class="dash-top-actions">
+                    <a href="#" class="dash-icon-btn">
+                        <i class="fa-solid fa-bell"></i>
+                        <span class="dash-badge">2</span>
+                    </a>
+                    <a href="#" class="dash-icon-btn">
+                        <i class="fa-solid fa-magnifying-glass"></i>
+                    </a>
+                </div>
+            </header>
+
+            <!-- SECTION: DASHBOARD (OVERVIEW) -->
+            <div id="section-dashboard" class="dash-section active">
+                <div class="row g-4 dash-stat-row">
+                    <!-- Stat Cards -->
+                    <div class="col-lg-3 col-md-6 gsap-dash-item">
+                        <div class="dash-card">
+                            <div class="dash-card-header">
+                                <h4 class="dash-card-title"><i class="fa-solid fa-plane"></i> Upcoming</h4>
+                            </div>
+                            <div class="dash-stat-val">1</div>
+                            <span class="dash-stat-label">Scheduled Flight</span>
+                        </div>
+                    </div>
+                    <div class="col-lg-3 col-md-6 gsap-dash-item">
+                        <div class="dash-card loyalty-card">
+                            <div class="loyalty-badge-glow"></div>
+                            <div class="dash-card-header">
+                                <h4 class="dash-card-title"><i class="fa-solid fa-crown"></i> Loyalty</h4>
+                                <span style="font-size:10px; color:var(--dash-gold); font-weight:800; text-transform:uppercase;">Platinum</span>
+                            </div>
+                            <div class="dash-stat-val">14,250</div>
+                            <div class="loyalty-progress-wrapper">
+                                <div class="loyalty-progress-bar" id="loyaltyProgressBar"></div>
+                            </div>
+                            <div class="loyalty-milestones">
+                                <span>10k (Gold)</span>
+                                <span>20k (Diamond)</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-3 col-md-6 gsap-dash-item">
+                        <div class="dash-card">
+                            <div class="dash-card-header">
+                                <h4 class="dash-card-title"><i class="fa-solid fa-clock-rotate-left"></i> History</h4>
+                            </div>
+                            <div class="dash-stat-val">24</div>
+                            <span class="dash-stat-label">Past Charters</span>
+                        </div>
+                    </div>
+                    <div class="col-lg-3 col-md-6 gsap-dash-item">
+                        <div class="dash-card">
+                            <div class="dash-card-header">
+                                <h4 class="dash-card-title"><i class="fa-solid fa-wallet"></i> Balance</h4>
+                            </div>
+                            <div class="dash-stat-val">$0.00</div>
+                            <span class="dash-stat-label">Account Credit</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row g-4 mb-4">
+                    <!-- Upcoming Flight Pass -->
+                    <div class="col-lg-8 gsap-dash-item">
+                        <div class="dash-card">
+                            <div class="dash-card-header mb-4">
+                                <h4 class="dash-card-title"><i class="fa-solid fa-ticket"></i> Active Itinerary</h4>
+                                <span class="status-badge status-confirmed">Confirmed</span>
+                            </div>
+                            
+                            <div class="boarding-pass">
+                                <div class="bp-route">
+                                    <div class="bp-city text-start">
+                                        <h3>JFK</h3>
+                                        <span>New York, USA</span>
+                                    </div>
+                                    <div class="bp-flight-path">
+                                        <i class="fa-solid fa-plane"></i>
+                                    </div>
+                                    <div class="bp-city text-end">
+                                        <h3>LHR</h3>
+                                        <span>London, UK</span>
+                                    </div>
+                                </div>
+                                <div class="bp-details">
+                                    <div class="bp-detail-item">
+                                        <label>Date</label>
+                                        <strong>Oct 24, 2026</strong>
+                                    </div>
+                                    <div class="bp-detail-item">
+                                        <label>Time</label>
+                                        <strong>08:30 AM (EST)</strong>
+                                    </div>
+                                    <div class="bp-detail-item">
+                                        <label>Aircraft</label>
+                                        <strong>Gulfstream G650</strong>
+                                    </div>
+                                    <div class="bp-detail-item">
+                                        <label>Tail Number</label>
+                                        <strong>N188JT</strong>
+                                    </div>
+                                    <div class="bp-detail-item ms-auto text-end">
+                                        <a href="404.html" class="dash-btn">View Manifest</a>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- Live Route Tracker Widget -->
+                            <div class="live-tracker-widget">
+                                <div class="d-flex justify-content-between align-items-center mb-3">
+                                    <span style="font-size:11px; font-weight:700; text-transform:uppercase; color:var(--dash-gold);"><i class="fa-solid fa-radar fa-spin me-1"></i> Live Tracking</span>
+                                    <span style="font-size:11px; color:var(--dash-text);">Flight Time Left: <strong>03h 12m</strong></span>
+                                </div>
+                                <div class="tracker-route-line">
+                                    <div class="tracker-progress-line" id="trackerProgressLine"></div>
+                                    <div class="tracker-plane" id="trackerPlane"><i class="fa-solid fa-plane"></i></div>
+                                </div>
+                                <div class="tracker-stats-grid">
+                                    <div class="tracker-stat-box">
+                                        <span>Airspeed</span>
+                                        <strong id="trackerSpeed">0 kt</strong>
+                                    </div>
+                                    <div class="tracker-stat-box">
+                                        <span>Altitude</span>
+                                        <strong id="trackerAltitude">0 ft</strong>
+                                    </div>
+                                    <div class="tracker-stat-box">
+                                        <span>ETA</span>
+                                        <strong>11:42 AM</strong>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Quick Actions -->
+                    <div class="col-lg-4 gsap-dash-item">
+                        <div class="dash-card">
+                            <div class="dash-card-header mb-4">
+                                <h4 class="dash-card-title"><i class="fa-solid fa-bolt"></i> Actions</h4>
+                            </div>
+                            <div class="d-flex flex-column gap-3">
+                                <a href="#" class="dash-card" onclick="document.querySelector('[data-target=\'section-book\']').click();" style="padding: 20px; text-decoration: none; display: flex; align-items: center; gap: 15px;">
+                                    <div style="width: 40px; height: 40px; border-radius: 50%; background: rgba(167,145,50,0.1); color: var(--dash-gold); display: flex; align-items: center; justify-content: center; font-size: 16px;">
+                                        <i class="fa-solid fa-calendar-plus"></i>
+                                    </div>
+                                    <div>
+                                        <h5 style="color: #fff; font-size: 15px; margin: 0 0 5px;">Book Empty Leg</h5>
+                                        <span style="color: var(--dash-text); font-size: 12px;">Browse available flights</span>
+                                    </div>
+                                </a>
+                                <a href="#" class="dash-card" onclick="document.querySelector('[data-target=\'section-concierge\']').click();" style="padding: 20px; text-decoration: none; display: flex; align-items: center; gap: 15px;">
+                                    <div style="width: 40px; height: 40px; border-radius: 50%; background: rgba(167,145,50,0.1); color: var(--dash-gold); display: flex; align-items: center; justify-content: center; font-size: 16px;">
+                                        <i class="fa-solid fa-wine-glass"></i>
+                                    </div>
+                                    <div>
+                                        <h5 style="color: #fff; font-size: 15px; margin: 0 0 5px;">Catering Request</h5>
+                                        <span style="color: var(--dash-text); font-size: 12px;">Customize your menu</span>
+                                    </div>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row g-4 mb-4">
+                    <!-- Fleet Showcase Carousel -->
+                    <div class="col-lg-8 gsap-dash-item">
+                        <div class="dash-card">
+                            <div class="dash-card-header mb-4">
+                                <h4 class="dash-card-title"><i class="fa-solid fa-plane-up"></i> Fleet Spotlight</h4>
+                                <span style="font-size:11px; color:var(--dash-text);">Explore premium aircraft specs</span>
+                            </div>
+                            
+                            <div class="fleet-showcase-tabs">
+                                <button class="fleet-tab-btn active" data-fleet="g650">Gulfstream G650</button>
+                                <button class="fleet-tab-btn" data-fleet="global7500">Global 7500</button>
+                                <button class="fleet-tab-btn" data-fleet="citationx">Citation X</button>
+                            </div>
+                            
+                            <!-- Gulfstream G650 Specs -->
+                            <div class="fleet-details-content active" id="fleet-g650">
+                                <p style="font-size:13px; color:var(--dash-text); margin-bottom:20px;">The Gulfstream G650 is the gold standard in business aviation, offering ultra-long-range cruise speed and an exceptionally quiet cabin.</p>
+                                <div class="row g-3">
+                                    <div class="col-md-4">
+                                        <div class="fleet-spec-row">
+                                            <div class="fleet-spec-meta">
+                                                <span>Cruise Speed</span>
+                                                <strong>Mach 0.85</strong>
+                                            </div>
+                                            <div class="fleet-spec-bar-bg">
+                                                <div class="fleet-spec-bar-fill" data-pct="85"></div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <div class="fleet-spec-row">
+                                            <div class="fleet-spec-meta">
+                                                <span>Max Range</span>
+                                                <strong>7,000 nm</strong>
+                                            </div>
+                                            <div class="fleet-spec-bar-bg">
+                                                <div class="fleet-spec-bar-fill" data-pct="90"></div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <div class="fleet-spec-row">
+                                            <div class="fleet-spec-meta">
+                                                <span>Seating Capacity</span>
+                                                <strong>16 Pax</strong>
+                                            </div>
+                                            <div class="fleet-spec-bar-bg">
+                                                <div class="fleet-spec-bar-fill" data-pct="75"></div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- Global 7500 Specs -->
+                            <div class="fleet-details-content" id="fleet-global7500">
+                                <p style="font-size:13px; color:var(--dash-text); margin-bottom:20px;">The Bombardier Global 7500 is the largest and longest-range business jet, featuring four true living spaces and an advanced wing design.</p>
+                                <div class="row g-3">
+                                    <div class="col-md-4">
+                                        <div class="fleet-spec-row">
+                                            <div class="fleet-spec-meta">
+                                                <span>Cruise Speed</span>
+                                                <strong>Mach 0.90</strong>
+                                            </div>
+                                            <div class="fleet-spec-bar-bg">
+                                                <div class="fleet-spec-bar-fill" data-pct="90"></div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <div class="fleet-spec-row">
+                                            <div class="fleet-spec-meta">
+                                                <span>Max Range</span>
+                                                <strong>7,700 nm</strong>
+                                            </div>
+                                            <div class="fleet-spec-bar-bg">
+                                                <div class="fleet-spec-bar-fill" data-pct="98"></div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <div class="fleet-spec-row">
+                                            <div class="fleet-spec-meta">
+                                                <span>Seating Capacity</span>
+                                                <strong>19 Pax</strong>
+                                            </div>
+                                            <div class="fleet-spec-bar-bg">
+                                                <div class="fleet-spec-bar-fill" data-pct="85"></div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- Citation X Specs -->
+                            <div class="fleet-details-content" id="fleet-citationx">
+                                <p style="font-size:13px; color:var(--dash-text); margin-bottom:20px;">The Cessna Citation X is legendary for its speed, cruising just below the speed of sound, making it the perfect choice for rapid transcontinental flights.</p>
+                                <div class="row g-3">
+                                    <div class="col-md-4">
+                                        <div class="fleet-spec-row">
+                                            <div class="fleet-spec-meta">
+                                                <span>Cruise Speed</span>
+                                                <strong>Mach 0.92</strong>
+                                            </div>
+                                            <div class="fleet-spec-bar-bg">
+                                                <div class="fleet-spec-bar-fill" data-pct="95"></div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <div class="fleet-spec-row">
+                                            <div class="fleet-spec-meta">
+                                                <span>Max Range</span>
+                                                <strong>3,400 nm</strong>
+                                            </div>
+                                            <div class="fleet-spec-bar-bg">
+                                                <div class="fleet-spec-bar-fill" data-pct="50"></div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <div class="fleet-spec-row">
+                                            <div class="fleet-spec-meta">
+                                                <span>Seating Capacity</span>
+                                                <strong>12 Pax</strong>
+                                            </div>
+                                            <div class="fleet-spec-bar-bg">
+                                                <div class="fleet-spec-bar-fill" data-pct="60"></div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                        </div>
+                    </div>
+                    
+                    <!-- Destination Weather & Time Widget -->
+                    <div class="col-lg-4 gsap-dash-item">
+                        <div class="dash-card d-flex flex-column justify-content-between">
+                            <div class="dash-card-header mb-3">
+                                <h4 class="dash-card-title"><i class="fa-solid fa-cloud-sun"></i> Local Forecast</h4>
+                            </div>
+                            
+                            <div class="destination-widget mb-3">
+                                <div class="dest-info">
+                                    <h4>London (LHR)</h4>
+                                    <p>Local Time: <strong id="destLocalTime">02:15 PM</strong></p>
+                                </div>
+                                <div class="dest-weather">
+                                    <div class="temp">18°C</div>
+                                    <div class="condition">Scattered Clouds</div>
+                                </div>
+                            </div>
+                            
+                            <div style="background:rgba(255,255,255,0.02); border: 1px solid rgba(255,255,255,0.05); border-radius:12px; padding:15px; font-size:12px;">
+                                <div class="d-flex justify-content-between mb-2">
+                                    <span style="color:var(--dash-text);">Advisory:</span>
+                                    <strong style="color:#28a745;">No Delays</strong>
+                                </div>
+                                <div class="d-flex justify-content-between">
+                                    <span style="color:var(--dash-text);">FBO Service:</span>
+                                    <strong style="color:var(--dash-gold);">Harrods Aviation</strong>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SECTION: MY FLIGHTS -->
+            <div id="section-flights" class="dash-section" style="display: none;">
+                <div class="row gsap-dash-item">
+                    <div class="col-12">
+                        <div class="dash-card">
+                            <div class="dash-card-header mb-4">
+                                <h4 class="dash-card-title"><i class="fa-solid fa-plane-departure"></i> My Flights History</h4>
+                            </div>
+                            
+                            <div class="dash-table-wrapper">
+                                <table class="dash-table">
+                                    <thead>
+                                        <tr>
+                                            <th>Flight ID</th>
+                                            <th>Route</th>
+                                            <th>Date</th>
+                                            <th>Aircraft</th>
+                                            <th>Status</th>
+                                            <th>Action</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td><strong>#JL-8921</strong></td>
+                                            <td>Paris (LBG) → Geneva (GVA)</td>
+                                            <td>Sep 12, 2026</td>
+                                            <td>Citation X</td>
+                                            <td><span class="status-badge status-confirmed">Completed</span></td>
+                                            <td><a href="404.html" class="dash-btn dash-btn-outline" style="padding:6px 12px; font-size:11px;">Receipt</a></td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>#JL-8750</strong></td>
+                                            <td>Miami (OPF) → Teterboro (TEB)</td>
+                                            <td>Aug 22, 2026</td>
+                                            <td>Global 7500</td>
+                                            <td><span class="status-badge status-confirmed">Completed</span></td>
+                                            <td><a href="404.html" class="dash-btn dash-btn-outline" style="padding:6px 12px; font-size:11px;">Receipt</a></td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>#JL-8401</strong></td>
+                                            <td>Dubai (DWC) → London (LHR)</td>
+                                            <td>Jul 05, 2026</td>
+                                            <td>Gulfstream G650</td>
+                                            <td><span class="status-badge status-confirmed">Completed</span></td>
+                                            <td><a href="404.html" class="dash-btn dash-btn-outline" style="padding:6px 12px; font-size:11px;">Receipt</a></td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SECTION: BOOK CHARTER -->
+            <div id="section-book" class="dash-section" style="display: none;">
+                <div class="row gsap-dash-item">
+                    <div class="col-12">
+                        <div class="dash-card">
+                            <div class="dash-card-header mb-4">
+                                <h4 class="dash-card-title"><i class="fa-solid fa-calendar-check"></i> Request New Charter</h4>
+                            </div>
+                            <form onsubmit="event.preventDefault(); window.location.href='404.html';">
+                                <div class="row g-4">
+                                    <div class="col-md-6">
+                                        <label for="charter-departure" style="display:block; font-size:12px; font-weight:700; text-transform:uppercase; letter-spacing:0.8px; color:var(--dash-gold); margin-bottom:8px;">Departure Airport / City</label>
+                                        <input type="text" id="charter-departure" class="form-control" style="background:rgba(255,255,255,0.06); border:1px solid rgba(255,255,255,0.15); border-radius:14px; height:52px; color:#fff; font-size:14px; padding:0 16px;" placeholder="e.g. Dubai (DXB)" required>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label for="charter-arrival" style="display:block; font-size:12px; font-weight:700; text-transform:uppercase; letter-spacing:0.8px; color:var(--dash-gold); margin-bottom:8px;">Arrival Airport / City</label>
+                                        <input type="text" id="charter-arrival" class="form-control" style="background:rgba(255,255,255,0.06); border:1px solid rgba(255,255,255,0.15); border-radius:14px; height:52px; color:#fff; font-size:14px; padding:0 16px;" placeholder="e.g. London (LHR)" required>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label for="charter-date" style="display:block; font-size:12px; font-weight:700; text-transform:uppercase; letter-spacing:0.8px; color:var(--dash-gold); margin-bottom:8px;">Departure Date</label>
+                                        <input type="date" id="charter-date" class="form-control" style="background:rgba(255,255,255,0.06); border:1px solid rgba(255,255,255,0.15); border-radius:14px; height:52px; color:#fff; font-size:14px; padding:0 16px; color-scheme:dark;" required>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label for="charter-passengers" style="display:block; font-size:12px; font-weight:700; text-transform:uppercase; letter-spacing:0.8px; color:var(--dash-gold); margin-bottom:8px;">Number of Passengers</label>
+                                        <input type="number" id="charter-passengers" class="form-control" style="background:rgba(255,255,255,0.06); border:1px solid rgba(255,255,255,0.15); border-radius:14px; height:52px; color:#fff; font-size:14px; padding:0 16px;" placeholder="e.g. 4" min="1" max="500" required>
+                                    </div>
+                                    <div class="col-12 mt-2">
+                                        <button type="submit" class="dash-btn w-100" style="padding:15px; font-size:16px; letter-spacing:1px;">SUBMIT REQUEST</button>
+                                    </div>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SECTION: INVOICES -->
+            <div id="section-invoices" class="dash-section" style="display: none;">
+                <div class="row gsap-dash-item">
+                    <div class="col-12">
+                        <div class="dash-card">
+                            <div class="dash-card-header mb-4">
+                                <h4 class="dash-card-title"><i class="fa-solid fa-file-invoice"></i> Billing & Invoices</h4>
+                            </div>
+                            <div class="dash-table-wrapper">
+                                <table class="dash-table">
+                                    <thead>
+                                        <tr>
+                                            <th>Invoice #</th>
+                                            <th>Amount</th>
+                                            <th>Date Issued</th>
+                                            <th>Status</th>
+                                            <th>Download</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td>INV-2026-9081</td>
+                                            <td>$45,000</td>
+                                            <td>Oct 10, 2026</td>
+                                            <td><span class="status-badge status-confirmed">Paid</span></td>
+                                            <td><a href="404.html" class="dash-btn dash-btn-outline">PDF</a></td>
+                                        </tr>
+                                        <tr>
+                                            <td>INV-2026-8799</td>
+                                            <td>$32,500</td>
+                                            <td>Sep 02, 2026</td>
+                                            <td><span class="status-badge status-confirmed">Paid</span></td>
+                                            <td><a href="404.html" class="dash-btn dash-btn-outline">PDF</a></td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SECTION: CONCIERGE -->
+            <div id="section-concierge" class="dash-section" style="display: none;">
+                <div class="row gsap-dash-item">
+                    <div class="col-12">
+                        <div class="dash-card">
+                            <div class="dash-card-header mb-4">
+                                <h4 class="dash-card-title"><i class="fa-solid fa-concierge-bell"></i> VIP Concierge Services</h4>
+                            </div>
+                            <p style="color:var(--dash-text); margin-bottom:20px;">Request ground transport, custom catering, or hotel reservations for your upcoming flight.</p>
+                            <form onsubmit="event.preventDefault(); window.location.href='404.html';">
+                                <div class="row g-4">
+                                    <div class="col-12">
+                                        <label for="concierge-type" style="display:block; font-size:12px; font-weight:700; text-transform:uppercase; letter-spacing:0.8px; color:var(--dash-gold); margin-bottom:8px;">Request Type</label>
+                                        <select id="concierge-type" class="form-select" style="background:rgba(255,255,255,0.06); border:1px solid rgba(255,255,255,0.15); border-radius:14px; height:52px; color:#fff; font-size:14px; padding:0 16px; color-scheme:dark;">
+                                            <option style="background:#0c1217;">Ground Transport (Limo/SUV)</option>
+                                            <option style="background:#0c1217;">In-flight Catering</option>
+                                            <option style="background:#0c1217;">Hotel Booking</option>
+                                            <option style="background:#0c1217;">Other Special Request</option>
+                                        </select>
+                                    </div>
+                                    <div class="col-12">
+                                        <label for="concierge-details" style="display:block; font-size:12px; font-weight:700; text-transform:uppercase; letter-spacing:0.8px; color:var(--dash-gold); margin-bottom:8px;">Request Details & Preferences</label>
+                                        <textarea id="concierge-details" class="form-control" style="background:rgba(255,255,255,0.06); border:1px solid rgba(255,255,255,0.15); border-radius:14px; height:120px; color:#fff; font-size:14px; padding:12px 16px; resize:vertical;" placeholder="Describe your requirements in detail..." required></textarea>
+                                    </div>
+                                    <div class="col-12">
+                                        <button type="submit" class="dash-btn w-100" style="padding:15px; font-size:16px; letter-spacing:1px;">SEND TO CONCIERGE</button>
+                                    </div>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SECTION: SETTINGS -->
+            <div id="section-settings" class="dash-section" style="display: none;">
+                <div class="row gsap-dash-item">
+                    <div class="col-12">
+                        <div class="dash-card">
+                            <div class="dash-card-header mb-4">
+                                <h4 class="dash-card-title"><i class="fa-solid fa-gear"></i> Account Settings</h4>
+                            </div>
+                            <form onsubmit="event.preventDefault(); window.location.href='404.html';">
+                                <div class="row g-4">
+                                    <div class="col-md-6">
+                                        <label for="settingName" style="display:block; font-size:12px; font-weight:700; text-transform:uppercase; letter-spacing:0.8px; color:var(--dash-gold); margin-bottom:8px;">Full Name</label>
+                                        <input type="text" id="settingName" class="form-control" style="background:rgba(255,255,255,0.06); border:1px solid rgba(255,255,255,0.15); border-radius:14px; height:52px; color:#fff; font-size:14px; padding:0 16px;" placeholder="Your full name">
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label for="settingEmail" style="display:block; font-size:12px; font-weight:700; text-transform:uppercase; letter-spacing:0.8px; color:var(--dash-gold); margin-bottom:8px;">Email Address</label>
+                                        <input type="email" id="settingEmail" class="form-control" style="background:rgba(255,255,255,0.06); border:1px solid rgba(255,255,255,0.15); border-radius:14px; height:52px; color:#fff; font-size:14px; padding:0 16px;" placeholder="your@email.com">
+                                    </div>
+                                    <div class="col-12 mt-2">
+                                        <button type="submit" class="dash-btn" style="padding:15px 30px; letter-spacing:1px;">SAVE CHANGES</button>
+                                    </div>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </main>
+    </div>
+
+    <!-- GSAP Scripts -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script>
+        function toggleSidebar() {
+            const sidebar = document.getElementById('dashSidebar');
+            const overlay = document.getElementById('sidebarOverlay');
+            if (sidebar && overlay) {
+                sidebar.classList.toggle('active');
+                overlay.classList.toggle('active');
+            }
+        }
+        function closeSidebar() {
+            const sidebar = document.getElementById('dashSidebar');
+            const overlay = document.getElementById('sidebarOverlay');
+            if (sidebar && overlay) {
+                sidebar.classList.remove('active');
+                overlay.classList.remove('active');
+            }
+        }
+
+        document.addEventListener("DOMContentLoaded", () => {
+            // Load User Profile Data
+            const storedEmail = localStorage.getItem('jetly_email') || 'client@company.com';
+            let storedName = localStorage.getItem('jetly_name');
+            if(!storedName || storedName === '') {
+                storedName = storedEmail.split('@')[0];
+                storedName = storedName.charAt(0).toUpperCase() + storedName.slice(1);
+            }
+            
+            document.getElementById('dashUserName').innerText = storedName;
+            document.getElementById('dashUserEmail').innerText = storedEmail;
+            document.getElementById('dashAvatarInitials').innerText = storedName.charAt(0).toUpperCase();
+            
+            // Populate Settings form if available
+            const sName = document.getElementById('settingName');
+            const sEmail = document.getElementById('settingEmail');
+            if(sName) sName.value = storedName;
+            if(sEmail) sEmail.value = storedEmail;
+
+            // London Time Updater
+            const updateLondonTime = () => {
+                const destClock = document.getElementById('destLocalTime');
+                if (destClock) {
+                    const utc = new Date().getTime() + (new Date().getTimezoneOffset() * 60000);
+                    const londonTime = new Date(utc + (3600000 * 1)); // London is UTC+1 (approx BST)
+                    destClock.innerText = londonTime.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+                }
+            };
+            updateLondonTime();
+            setInterval(updateLondonTime, 1000);
+
+            // Fleet Showcase tabs switcher
+            const fleetBtns = document.querySelectorAll('.fleet-tab-btn');
+            const fleetContents = document.querySelectorAll('.fleet-details-content');
+            
+            const animateFleetSpecs = () => {
+                const fills = document.querySelectorAll('.fleet-details-content.active .fleet-spec-bar-fill');
+                fills.forEach(fill => {
+                    const pct = fill.getAttribute('data-pct');
+                    gsap.fromTo(fill, 
+                        { width: "0%" },
+                        { width: pct + "%", duration: 0.8, ease: "power2.out" }
+                    );
+                });
+            };
+
+            fleetBtns.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    fleetBtns.forEach(b => b.classList.remove('active'));
+                    btn.classList.add('active');
+                    
+                    const targetId = btn.getAttribute('data-fleet');
+                    fleetContents.forEach(c => {
+                        c.classList.remove('active');
+                        if (c.id === 'fleet-' + targetId) {
+                            c.classList.add('active');
+                        }
+                    });
+                    
+                    animateFleetSpecs();
+                });
+            });
+
+            // Trigger GSAP Stagger Animation and Premium Widget animations
+            const animateItems = () => {
+                // Section Fade In
+                gsap.fromTo(".dash-section.active .gsap-dash-item", 
+                    { opacity: 0, y: 20 },
+                    { opacity: 1, y: 0, duration: 0.6, stagger: 0.1, ease: "power3.out" }
+                );
+
+                // loyalty progress bar
+                const loyaltyBar = document.getElementById('loyaltyProgressBar');
+                if (loyaltyBar) {
+                    gsap.fromTo(loyaltyBar, 
+                        { width: "0%" },
+                        { width: "71.25%", duration: 1.5, ease: "power2.out", delay: 0.3 }
+                    );
+                }
+
+                // Flight Tracker Route Line and Plane
+                const trackerProgress = document.getElementById('trackerProgressLine');
+                const trackerPlane = document.getElementById('trackerPlane');
+                if (trackerProgress && trackerPlane) {
+                    gsap.fromTo(trackerProgress, { width: "0%" }, { width: "45%", duration: 2.5, ease: "power1.inOut", delay: 0.2 });
+                    gsap.fromTo(trackerPlane, { left: "0%" }, { left: "45%", duration: 2.5, ease: "power1.inOut", delay: 0.2 });
+                    
+                    // Stats Counters
+                    const speedVal = document.getElementById('trackerSpeed');
+                    const altVal = document.getElementById('trackerAltitude');
+                    if (speedVal) {
+                        let speedObj = { val: 0 };
+                        gsap.to(speedObj, {
+                            val: 515,
+                            duration: 2.5,
+                            ease: "power1.inOut",
+                            delay: 0.2,
+                            onUpdate: () => {
+                                speedVal.innerText = Math.round(speedObj.val) + " kt";
+                            }
+                        });
+                    }
+                    if (altVal) {
+                        let altObj = { val: 0 };
+                        gsap.to(altObj, {
+                            val: 41000,
+                            duration: 2.5,
+                            ease: "power1.inOut",
+                            delay: 0.2,
+                            onUpdate: () => {
+                                altVal.innerText = Math.round(altObj.val).toLocaleString() + " ft";
+                            }
+                        });
+                    }
+                }
+
+                // Fleet spec indicators
+                animateFleetSpecs();
+            };
+            gsap.fromTo(".dash-topbar", 
+                { opacity: 0, y: 20 },
+                { opacity: 1, y: 0, duration: 0.6, ease: "power3.out" }
+            );
+            animateItems();
+
+            // Handle Sidebar Tab Routing
+            const links = document.querySelectorAll('.dash-tab-link');
+            const sections = document.querySelectorAll('.dash-section');
+            const titleHeading = document.getElementById('pageTitleHeading');
+            const titleDesc = document.getElementById('pageTitleDesc');
+
+            const sectionData = {
+                'section-dashboard': { title: 'Client Portal', desc: 'Welcome back to your private aviation command center.' },
+                'section-flights': { title: 'My Flights', desc: 'View your complete charter history.' },
+                'section-book': { title: 'Book Charter', desc: 'Request a new private jet itinerary.' },
+                'section-invoices': { title: 'Invoices', desc: 'Manage your billing and downloadable receipts.' },
+                'section-concierge': { title: 'Concierge', desc: 'Request VIP ground transport and catering.' },
+                'section-settings': { title: 'Settings', desc: 'Manage your corporate account preferences.' }
+            };
+
+            links.forEach(link => {
+                link.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    
+                    // Update Active Link
+                    links.forEach(l => l.classList.remove('active'));
+                    link.classList.add('active');
+
+                    // Switch Section
+                    const targetId = link.getAttribute('data-target');
+                    sections.forEach(sec => {
+                        sec.style.display = 'none';
+                        sec.classList.remove('active');
+                    });
+                    
+                    const targetSection = document.getElementById(targetId);
+                    targetSection.style.display = 'block';
+                    targetSection.classList.add('active');
+
+                    // Update Title
+                    if(sectionData[targetId]) {
+                        titleHeading.innerText = sectionData[targetId].title;
+                        titleDesc.innerText = sectionData[targetId].desc;
+                    }
+
+                    // Re-trigger Animation
+                    animateItems();
+                    
+                    // Close mobile sidebar if open
+                    closeSidebar();
+                });
+            });
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>404 – Page Not Found | Jetly Private Aviation</title>
+    <meta name="description" content="The page you're looking for doesn't exist. Return to Jetly's homepage to continue your luxury flight journey.">
+    <!-- CSS Dependencies -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        /* ── 404 Page Specific Styles ── */
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            font-family: var(--font-sans);
+            background-color: var(--jetly-black);
+            color: #ffffff;
+            min-height: 100vh;
+            overflow: hidden;
+        }
+
+        /* ── Animated Starfield Background ── */
+        .stars-canvas {
+            position: fixed;
+            inset: 0;
+            z-index: 0;
+        }
+
+        /* ── Atmospheric gradient overlay ── */
+        .bg-gradient-overlay {
+            position: fixed;
+            inset: 0;
+            background:
+                radial-gradient(ellipse 80% 60% at 50% 0%, rgba(167,145,50,0.12) 0%, transparent 60%),
+                radial-gradient(ellipse 60% 40% at 50% 100%, rgba(28,39,50,0.8) 0%, transparent 70%);
+            z-index: 1;
+        }
+
+        /* ── Main content wrapper ── */
+        .error-page-wrap {
+            position: relative;
+            z-index: 10;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 40px 20px;
+            text-align: center;
+        }
+
+        /* ── Logo ── */
+        .error-logo {
+            margin-bottom: 30px;
+            animation: fadeSlideDown 0.8s ease forwards;
+        }
+        .error-logo img {
+            height: 32px;
+            width: auto;
+            filter: drop-shadow(0 0 12px rgba(167,145,50,0.5));
+        }
+
+        /* ── Giant 404 Number ── */
+        .error-code-wrap {
+            position: relative;
+            margin-bottom: 5px;
+            animation: fadeSlideDown 0.9s ease 0.1s both;
+        }
+        .error-code {
+            font-family: var(--font-serif);
+            font-size: clamp(80px, 15vw, 160px);
+            font-weight: 900;
+            line-height: 0.85;
+            background: linear-gradient(135deg, #c9a227 0%, #f0d060 40%, #a79132 70%, #c9a227 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            background-size: 200% 200%;
+            animation: fadeSlideDown 0.9s ease 0.1s both, goldShimmer 4s ease-in-out infinite;
+            letter-spacing: -4px;
+            user-select: none;
+        }
+        .error-code-shadow {
+            position: absolute;
+            inset: 0;
+            font-family: var(--font-serif);
+            font-size: clamp(80px, 15vw, 160px);
+            font-weight: 900;
+            line-height: 0.85;
+            letter-spacing: -4px;
+            color: rgba(167,145,50,0.05);
+            filter: blur(30px);
+            transform: translateY(15px) scaleX(1.02);
+            user-select: none;
+        }
+
+        /* ── Divider plane icon ── */
+        .plane-divider {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            margin-bottom: 18px;
+            animation: fadeSlideUp 0.8s ease 0.3s both;
+        }
+        .plane-divider::before,
+        .plane-divider::after {
+            content: '';
+            flex: 1;
+            max-width: 80px;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(167,145,50,0.6));
+        }
+        .plane-divider::after {
+            background: linear-gradient(90deg, rgba(167,145,50,0.6), transparent);
+        }
+        .plane-divider i {
+            color: var(--jetly-base);
+            font-size: 18px;
+            animation: planeFly 3s ease-in-out infinite;
+        }
+
+        /* ── Headline ── */
+        .error-headline {
+            font-family: var(--font-serif);
+            font-size: clamp(20px, 3vw, 30px);
+            font-weight: 700;
+            color: #ffffff;
+            margin-bottom: 12px;
+            letter-spacing: 1px;
+            animation: fadeSlideUp 0.8s ease 0.35s both;
+        }
+
+        /* ── Sub text ── */
+        .error-subtext {
+            font-family: var(--font-sans);
+            font-size: 13px;
+            color: #aeb2b5;
+            max-width: 420px;
+            line-height: 1.7;
+            margin-bottom: 32px;
+            animation: fadeSlideUp 0.8s ease 0.45s both;
+        }
+
+        /* ── Button group ── */
+        .error-btn-group {
+            display: flex;
+            gap: 14px;
+            flex-wrap: wrap;
+            justify-content: center;
+            animation: fadeSlideUp 0.8s ease 0.55s both;
+        }
+
+        .error-btn-primary {
+            position: relative;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 11px 28px;
+            background: linear-gradient(135deg, #a79132, #c9a227);
+            color: #0c1217;
+            font-family: var(--font-sans);
+            font-weight: 800;
+            font-size: 12px;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            text-decoration: none;
+            border: none;
+            border-radius: 0;
+            overflow: hidden;
+            transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            cursor: pointer;
+        }
+        .error-btn-primary::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: #ffffff;
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform 0.4s ease;
+            z-index: 0;
+        }
+        .error-btn-primary:hover::before { transform: scaleX(1); }
+        .error-btn-primary:hover { color: #0c1217; }
+        .error-btn-primary span, .error-btn-primary i { position: relative; z-index: 1; }
+
+        .error-btn-secondary {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 28px;
+            background: transparent;
+            color: #ffffff;
+            font-family: var(--font-sans);
+            font-weight: 700;
+            font-size: 12px;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            text-decoration: none;
+            border: 1px solid rgba(167,145,50,0.5);
+            border-radius: 0;
+            transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            cursor: pointer;
+        }
+        .error-btn-secondary:hover {
+            border-color: var(--jetly-base);
+            color: var(--jetly-base);
+            background: rgba(167,145,50,0.08);
+        }
+        /* Reset native button styles so <button> looks like the anchor version */
+        button.error-btn-secondary {
+            background: transparent;
+            outline: none;
+            font-family: var(--font-sans);
+        }
+
+        /* ── Quick nav links ── */
+        .error-quick-links {
+            margin-top: 36px;
+            animation: fadeSlideUp 0.8s ease 0.7s both;
+        }
+        .error-quick-links p {
+            font-size: 11px;
+            letter-spacing: 0.16em;
+            text-transform: uppercase;
+            color: rgba(255,255,255,0.35);
+            margin-bottom: 12px;
+        }
+        .error-quick-links-row {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+        .error-quick-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            padding: 6px 14px;
+            border: 1px solid rgba(255,255,255,0.1);
+            color: #aeb2b5;
+            font-size: 11px;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            border-radius: 0;
+        }
+        .error-quick-link:hover {
+            border-color: var(--jetly-base);
+            color: var(--jetly-base);
+            background: rgba(167,145,50,0.06);
+        }
+        .error-quick-link i { font-size: 9px; }
+
+        /* ── Footer line ── */
+        .error-footer-line {
+            position: absolute;
+            bottom: 22px;
+            left: 0; right: 0;
+            text-align: center;
+            font-size: 11px;
+            color: rgba(255,255,255,0.2);
+            letter-spacing: 0.08em;
+            animation: fadeIn 1s ease 1s both;
+        }
+        .error-footer-line a {
+            color: rgba(167,145,50,0.5);
+            text-decoration: none;
+        }
+        .error-footer-line a:hover { color: var(--jetly-base); }
+
+        /* ── Floating particles ── */
+        .particles-wrap {
+            position: fixed;
+            inset: 0;
+            z-index: 2;
+            pointer-events: none;
+            overflow: hidden;
+        }
+        .particle {
+            position: absolute;
+            width: 2px;
+            height: 2px;
+            background: var(--jetly-base);
+            border-radius: 50%;
+            opacity: 0;
+            animation: particleFloat var(--dur, 8s) ease-in-out var(--delay, 0s) infinite;
+        }
+
+        /* ── Keyframes ── */
+        @keyframes goldShimmer {
+            0%, 100% { background-position: 0% 50%; }
+            50%       { background-position: 100% 50%; }
+        }
+        @keyframes planeFly {
+            0%, 100% { transform: translateX(-4px); }
+            50%       { transform: translateX(4px); }
+        }
+        @keyframes fadeSlideDown {
+            from { opacity: 0; transform: translateY(-30px); }
+            to   { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes fadeSlideUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to   { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to   { opacity: 1; }
+        }
+        @keyframes particleFloat {
+            0%   { transform: translateY(100vh) scale(0); opacity: 0; }
+            10%  { opacity: 0.6; }
+            90%  { opacity: 0.2; }
+            100% { transform: translateY(-20px) scale(1.5); opacity: 0; }
+        }
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        /* ── Responsive ── */
+        @media (max-width: 576px) {
+            .error-code { letter-spacing: -2px; }
+            .error-btn-group { flex-direction: column; align-items: center; }
+            .error-btn-primary, .error-btn-secondary { width: 100%; max-width: 240px; justify-content: center; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Preloader -->
+    <div class="preloader" id="preloader">
+        <div class="preloader__image"></div>
+    </div>
+
+    <!-- Starfield Canvas -->
+    <canvas class="stars-canvas" id="starsCanvas"></canvas>
+
+    <!-- Background Gradient Overlay -->
+    <div class="bg-gradient-overlay"></div>
+
+    <!-- Floating Gold Particles -->
+    <div class="particles-wrap" id="particlesWrap"></div>
+
+    <!-- ── Main Error Page Content ── -->
+    <main class="error-page-wrap">
+
+        <!-- Logo -->
+        <div class="error-logo">
+            <a href="index.html">
+                <img src="stackly-logo golden.webp" alt="Stackly Logo">
+            </a>
+        </div>
+
+        <!-- 404 Giant Number -->
+        <div class="error-code-wrap">
+            <div class="error-code-shadow" aria-hidden="true">404</div>
+            <div class="error-code">404</div>
+        </div>
+
+        <!-- Plane Divider -->
+        <div class="plane-divider">
+            <i class="fa-solid fa-plane"></i>
+        </div>
+
+        <!-- Headline -->
+        <h1 class="error-headline">Flight Path Not Found</h1>
+
+        <!-- Subtext -->
+        <p class="error-subtext">
+            It looks like this route doesn't exist in our system. The page may have been moved, removed, or the destination never existed. Let us help you navigate back on course.
+        </p>
+
+        <!-- CTA Buttons -->
+        <div class="error-btn-group">
+            <a href="index.html" class="error-btn-primary" id="errorBackHome">
+                <i class="fa-solid fa-house"></i>
+                <span>Return to Home</span>
+            </a>
+            <button onclick="history.back()" class="error-btn-secondary" id="errorGoBack">
+                <i class="fa-solid fa-arrow-left"></i>
+                Go Back
+            </button>
+        </div>
+
+        <!-- Quick nav links -->
+        <div class="error-quick-links">
+            <p>Or explore</p>
+            <div class="error-quick-links-row">
+                <a href="services.html" class="error-quick-link" id="errNav1"><i class="fa-solid fa-jet-fighter-up"></i> Services</a>
+                <a href="about.html"    class="error-quick-link" id="errNav2"><i class="fa-solid fa-circle-info"></i> About</a>
+                <a href="news.html"     class="error-quick-link" id="errNav3"><i class="fa-regular fa-newspaper"></i> News</a>
+                <a href="login.html"    class="error-quick-link" id="errNav4"><i class="fa-solid fa-right-to-bracket"></i> Login</a>
+            </div>
+        </div>
+
+        <!-- Bottom footer line -->
+        <div class="error-footer-line">
+            &copy; 2026 Stackly. All rights reserved. &nbsp;|&nbsp;
+            <a href="index.html">jetly.com</a>
+        </div>
+
+    </main>
+
+    <!-- ── Scripts ── -->
+    <script>
+    // ── Preloader
+    window.addEventListener('load', () => {
+        setTimeout(() => {
+            document.getElementById('preloader').classList.add('loaded');
+        }, 400);
+    });
+
+    // ── Starfield Canvas
+    (function () {
+        const canvas = document.getElementById('starsCanvas');
+        const ctx = canvas.getContext('2d');
+        let stars = [];
+        let W, H;
+
+        function resize() {
+            W = canvas.width = window.innerWidth;
+            H = canvas.height = window.innerHeight;
+        }
+
+        function makeStars(count) {
+            stars = [];
+            for (let i = 0; i < count; i++) {
+                stars.push({
+                    x: Math.random() * W,
+                    y: Math.random() * H,
+                    r: Math.random() * 1.4 + 0.2,
+                    a: Math.random(),
+                    speed: Math.random() * 0.003 + 0.001,
+                    phase: Math.random() * Math.PI * 2
+                });
+            }
+        }
+
+        function draw(t) {
+            ctx.clearRect(0, 0, W, H);
+            stars.forEach(s => {
+                const alpha = s.a * (0.5 + 0.5 * Math.sin(t * s.speed + s.phase));
+                ctx.beginPath();
+                ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+                ctx.fillStyle = `rgba(255,255,255,${alpha})`;
+                ctx.fill();
+            });
+            // A few gold-tinted stars
+            stars.slice(0, 30).forEach(s => {
+                const alpha = s.a * (0.4 + 0.4 * Math.sin(t * s.speed * 0.7 + s.phase));
+                ctx.beginPath();
+                ctx.arc(s.x, s.y, s.r * 1.3, 0, Math.PI * 2);
+                ctx.fillStyle = `rgba(167,145,50,${alpha})`;
+                ctx.fill();
+            });
+            requestAnimationFrame(draw);
+        }
+
+        resize();
+        makeStars(220);
+        window.addEventListener('resize', () => { resize(); makeStars(220); });
+        requestAnimationFrame(draw);
+    })();
+
+    // ── Floating Gold Particles
+    (function () {
+        const wrap = document.getElementById('particlesWrap');
+        const count = 14;
+        for (let i = 0; i < count; i++) {
+            const p = document.createElement('div');
+            p.className = 'particle';
+            p.style.left = (Math.random() * 100) + 'vw';
+            p.style.setProperty('--dur',   (7 + Math.random() * 8) + 's');
+            p.style.setProperty('--delay', (Math.random() * 8)      + 's');
+            wrap.appendChild(p);
+        }
+    })();
+    </script>
+
+</body>
+</html>

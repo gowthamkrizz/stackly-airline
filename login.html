@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - Jetly Private Jet Charter</title>
+    <!-- Meta tags for SEO -->
+    <meta name="description" content="Sign in to your Jetly flight console to manage reservations, check empty leg charters, and customize catering options.">
+    <!-- CSS Dependencies -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <!-- Preloader -->
+    <div class="preloader">
+        <div class="preloader__image"></div>
+    </div>
+
+    <!-- Fullscreen Split-Screen Login Layout -->
+    <div class="login-split-container">
+        <!-- Left Column: Branding Context -->
+        <div class="login-split-branding" style="background-image: url('download images/82be8898cb0dd84c9e40723817de4a28.webp');">
+            <div class="branding-overlay"></div>
+            <div class="branding-content">
+                <div class="branding-logo">
+                    <a href="index.html">
+                        <img src="stackly-logo golden.webp" width="134" height="34" alt="Jetly Logo">
+                    </a>
+                </div>
+                <div class="branding-text">
+                    <span class="branding-tagline">Fly on Your Own Terms</span>
+                    <h1 class="branding-title">Elevate Your Private Aviation Experience</h1>
+                    <p class="branding-desc">Access real-time flight controllers, coordinate custom menus, organize ground fleets, and negotiate empty-leg charter manifests from a unified interface.</p>
+                </div>
+                <div class="branding-footer">
+                    <p>&copy; 2026 Jetly Private Jets. All rights reserved.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Right Column: Login Form Panel -->
+        <div class="login-split-form-wrap">
+            <div class="login-back-home">
+                <a href="index.html" class="back-home-link"><i class="fa-solid fa-arrow-left me-2"></i> Back to Homepage</a>
+            </div>
+            <div class="login-split-form-box">
+                <!-- PANE 1: SIGN IN -->
+                <div id="signin-pane">
+                    <div class="section-title text-start mb-4">
+                        <span class="section-title__tagline">Access Flight Console</span>
+                        <h2 class="section-title__title" style="font-size:32px;">Client Portal Sign In</h2>
+                    </div>
+                    <form class="login-form mt-4" onsubmit="event.preventDefault(); const role = document.getElementById('roleSelect').value; const email = document.getElementById('email').value; localStorage.setItem('jetly_email', email); localStorage.setItem('jetly_name', email.split('@')[0]); if(role === 'admin') { window.location.href='dashboard-admin.html'; } else { window.location.href='dashboard-user.html'; }">
+                        <div class="form-floating mb-3">
+                            <input type="email" class="form-control" id="email" placeholder="name@company.com" required>
+                            <label for="email">Email Address</label>
+                        </div>
+                        <div class="form-floating mb-3">
+                            <input type="password" class="form-control" id="password" placeholder="••••••••" required>
+                            <label for="password">Password</label>
+                        </div>
+                        <div class="account-type-group mb-3">
+                            <label class="form-label text-muted d-block mb-2" style="font-size:12px; font-weight:600; text-transform:uppercase; letter-spacing:0.5px;">Account Type</label>
+                            <div class="row g-2">
+                                <div class="col-6">
+                                    <div class="account-type-card active" data-role="user" onclick="selectRole('user', 'roleSelect')">
+                                        <div class="account-type-card__icon"><i class="fa-solid fa-user-tie"></i></div>
+                                        <div class="account-type-card__info">
+                                            <span class="title">Corporate User</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-6">
+                                    <div class="account-type-card" data-role="admin" onclick="selectRole('admin', 'roleSelect')">
+                                        <div class="account-type-card__icon"><i class="fa-solid fa-gears"></i></div>
+                                        <div class="account-type-card__info">
+                                            <span class="title">Administrator</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <input type="hidden" id="roleSelect" value="user">
+                        </div>
+                        
+                        <div class="d-flex justify-content-between align-items-center mb-4" style="font-size:14px;">
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" id="rememberMe" style="border-radius:6px; border-color:var(--jetly-border);">
+                                <label class="form-check-label text-muted" for="rememberMe" style="user-select:none;">Remember me</label>
+                            </div>
+                            <a href="404.html" class="forgot-pass-link">Forgot Password?</a>
+                        </div>
+                        <button type="submit" class="thm-btn w-100 text-center" style="padding:16px 0;">Sign In</button>
+                    </form>
+                    <div class="login-register-prompt mt-4 text-center">
+                        <p class="text-muted mb-0" style="font-size:14px;">Don't have a corporate account? <a href="javascript:void(0)" id="toggle-to-signup" style="color:var(--jetly-base); font-weight:700;">Sign Up</a></p>
+                    </div>
+                </div>
+
+                <!-- PANE 2: SIGN UP -->
+                <div id="signup-pane" style="display: none; opacity: 0; transform: translateX(20px);">
+                    <div class="section-title text-start mb-4">
+                        <span class="section-title__tagline">Register Corporate Account</span>
+                        <h2 class="section-title__title" style="font-size:32px;">Create Console Account</h2>
+                    </div>
+                    <form class="signup-form mt-4" onsubmit="event.preventDefault(); const role = document.getElementById('regRoleSelect').value; const email = document.getElementById('regEmail').value; const name = document.getElementById('regFullName').value; localStorage.setItem('jetly_email', email); localStorage.setItem('jetly_name', name); if(role === 'admin') { window.location.href='dashboard-admin.html'; } else { window.location.href='dashboard-user.html'; }">
+                        <div class="form-floating mb-3">
+                            <input type="text" class="form-control" id="regFullName" placeholder="Full Name" required>
+                            <label for="regFullName">Full Name</label>
+                        </div>
+                        <div class="form-floating mb-3">
+                            <input type="email" class="form-control" id="regEmail" placeholder="name@company.com" required>
+                            <label for="regEmail">Corporate Email Address</label>
+                        </div>
+                        <div class="form-floating mb-3">
+                            <input type="tel" class="form-control" id="regPhone" placeholder="Phone Number" required>
+                            <label for="regPhone">Phone Number</label>
+                        </div>
+                        <div class="form-floating mb-3">
+                            <input type="password" class="form-control" id="regPassword" placeholder="••••••••" required>
+                            <label for="regPassword">Password</label>
+                        </div>
+                        <div class="form-floating mb-3">
+                            <input type="password" class="form-control" id="regConfirmPassword" placeholder="••••••••" required>
+                            <label for="regConfirmPassword">Confirm Password</label>
+                        </div>
+                        <div class="account-type-group mb-3">
+                            <label class="form-label text-muted d-block mb-2" style="font-size:12px; font-weight:600; text-transform:uppercase; letter-spacing:0.5px;">Account Type</label>
+                            <div class="row g-2">
+                                <div class="col-6">
+                                    <div class="account-type-card active" data-role="user" onclick="selectRole('user', 'regRoleSelect')">
+                                        <div class="account-type-card__icon"><i class="fa-solid fa-user-tie"></i></div>
+                                        <div class="account-type-card__info">
+                                            <span class="title">Corporate User</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-6">
+                                    <div class="account-type-card" data-role="admin" onclick="selectRole('admin', 'regRoleSelect')">
+                                        <div class="account-type-card__icon"><i class="fa-solid fa-gears"></i></div>
+                                        <div class="account-type-card__info">
+                                            <span class="title">Administrator</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <input type="hidden" id="regRoleSelect" value="user">
+                        </div>
+                        <button type="submit" class="thm-btn w-100 text-center" style="padding:16px 0;">Create Account</button>
+                    </form>
+                    <div class="login-register-prompt mt-4 text-center">
+                        <p class="text-muted mb-0" style="font-size:14px;">Already have an account? <a href="javascript:void(0)" id="toggle-to-signin" style="color:var(--jetly-base); font-weight:700;">Sign In</a></p>
+                    </div>
+                </div>
+
+                <!-- PANE 3: FORGOT PASSWORD -->
+                <div id="forgot-pane" style="display: none; opacity: 0; transform: translateX(20px);">
+                    <!-- Step 1: Enter Email -->
+                    <div id="forgot-step-email">
+                        <div class="section-title text-start mb-4">
+                            <span class="section-title__tagline">Password Recovery</span>
+                            <h2 class="section-title__title" style="font-size:32px;">Reset Your Password</h2>
+                            <p class="text-muted mt-2" style="font-size:14px; line-height:1.6;">Enter the email address linked to your Jetly account and we'll send you a secure reset link.</p>
+                        </div>
+                        <form class="mt-4" onsubmit="handleForgotSubmit(event)">
+                            <div class="form-floating mb-4">
+                                <input type="email" class="form-control" id="forgotEmail" placeholder="name@company.com" required>
+                                <label for="forgotEmail">Corporate Email Address</label>
+                            </div>
+                            <button type="submit" class="thm-btn w-100 text-center" style="padding:16px 0;">
+                                <i class="fa-solid fa-paper-plane me-2"></i>Send Reset Link
+                            </button>
+                        </form>
+                        <div class="login-register-prompt mt-4 text-center">
+                            <p class="text-muted mb-0" style="font-size:14px;">Remembered your password? <a href="javascript:void(0)" id="back-to-signin-from-forgot" style="color:var(--jetly-base); font-weight:700;">Sign In</a></p>
+                        </div>
+                    </div>
+                    <!-- Step 2: Success Confirmation -->
+                    <div id="forgot-step-success" style="display:none; text-align:center; padding: 20px 0;">
+                        <div style="width:80px; height:80px; border-radius:50%; background:rgba(167,145,50,0.12); border:2px solid var(--jetly-base,#a79132); display:flex; align-items:center; justify-content:center; margin: 0 auto 24px; font-size:32px; color:var(--jetly-base,#a79132);">
+                            <i class="fa-solid fa-envelope-circle-check"></i>
+                        </div>
+                        <h3 style="font-size:24px; font-weight:700; color:#1a1a2e; margin-bottom:12px;">Check Your Inbox</h3>
+                        <p class="text-muted" style="font-size:14px; line-height:1.7; max-width:320px; margin:0 auto 28px;">
+                            A password reset link has been sent to <strong id="forgotEmailDisplay"></strong>. Please check your inbox and follow the instructions.
+                        </p>
+                        <a href="javascript:void(0)" id="back-to-signin-success" class="thm-btn w-100 text-center" style="padding:14px 0; text-decoration:none; display:block;">
+                            <i class="fa-solid fa-arrow-left me-2"></i>Back to Sign In
+                        </a>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <!-- Mobile Navigation Menu Drawer -->
+    <div class="mobile-nav__wrapper">
+        <div class="mobile-nav__overlay mobile-nav__toggler"></div>
+        <div class="mobile-nav__content">
+            <span class="mobile-nav__close mobile-nav__toggler"><i class="fa-solid fa-xmark"></i></span>
+            <div class="logo-box">
+                <a href="index.html">
+                    <img src="stackly-logo golden.webp" width="134" height="34" alt="Jetly Logo">
+                </a>
+            </div>
+            <div class="mobile-nav__container">
+                <!-- Dynamically filled by JS -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Search Overlay -->
+    <div class="search-popup">
+        <div class="search-popup__overlay search-toggler"></div>
+        <div class="search-popup__content">
+            <form action="#">
+                <input type="text" id="search" placeholder="Search Here...">
+                <button type="submit" aria-label="Search submit"><i class="fa-solid fa-magnifying-glass"></i></button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Scroll to Top Link -->
+    <a href="#" class="scroll-to-target scroll-to-top" style="display: none;"><i class="fa-solid fa-arrow-up"></i></a>
+
+    <!-- JS Dependencies -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="js/main.js"></script>
+    <script>
+        function selectRole(role, hiddenInputId) {
+            const input = document.getElementById(hiddenInputId);
+            if (input) {
+                input.value = role;
+            }
+            const parentGroup = input ? input.closest('.account-type-group') : null;
+            if (parentGroup) {
+                parentGroup.querySelectorAll('.account-type-card').forEach(card => {
+                    if (card.getAttribute('data-role') === role) {
+                        card.classList.add('active');
+                    } else {
+                        card.classList.remove('active');
+                    }
+                });
+            }
+        }
+
+        (function() {
+            // Declare pane references at the top so they are accessible
+            // throughout the entire IIFE (including the forgot-password flow)
+            const signInPane = document.getElementById('signin-pane');
+            const signUpPane = document.getElementById('signup-pane');
+
+            try {
+                const toSignUpLink = document.getElementById('toggle-to-signup');
+                const toSignInLink = document.getElementById('toggle-to-signin');
+
+                if (toSignUpLink && toSignInLink && signInPane && signUpPane) {
+                    toSignUpLink.addEventListener('click', (e) => {
+                        e.preventDefault();
+                        // Animate signin out
+                        gsap.to(signInPane, {
+                            opacity: 0,
+                            x: -20,
+                            duration: 0.3,
+                            onComplete: () => {
+                                signInPane.style.display = 'none';
+                                signUpPane.style.display = 'block';
+                                // Animate signup in
+                                gsap.fromTo(signUpPane, 
+                                    { opacity: 0, x: 20 },
+                                    { opacity: 1, x: 0, duration: 0.4, ease: "power2.out" }
+                                );
+                            }
+                        });
+                    });
+
+                    toSignInLink.addEventListener('click', (e) => {
+                        e.preventDefault();
+                        // Animate signup out
+                        gsap.to(signUpPane, {
+                            opacity: 0,
+                            x: 20,
+                            duration: 0.3,
+                            onComplete: () => {
+                                signUpPane.style.display = 'none';
+                                signInPane.style.display = 'block';
+                                // Animate signin in
+                                gsap.fromTo(signInPane, 
+                                    { opacity: 0, x: -20 },
+                                    { opacity: 1, x: 0, duration: 0.4, ease: "power2.out" }
+                                );
+                            }
+                        });
+                    });
+                }
+            } catch(e) {
+                console.warn("Auth pane switch error:", e);
+            }
+
+            // ── Forgot Password Flow ──────────────────────────────
+            const forgotPane   = document.getElementById('forgot-pane');
+            const openForgot   = document.getElementById('open-forgot');
+            const backFromForgot = document.getElementById('back-to-signin-from-forgot');
+            const backSuccess  = document.getElementById('back-to-signin-success');
+
+            function showPane(hideEl, showEl) {
+                gsap.to(hideEl, {
+                    opacity: 0, x: -20, duration: 0.28,
+                    onComplete: () => {
+                        hideEl.style.display = 'none';
+                        showEl.style.display = 'block';
+                        gsap.fromTo(showEl,
+                            { opacity: 0, x: 20 },
+                            { opacity: 1, x: 0, duration: 0.38, ease: 'power2.out' }
+                        );
+                    }
+                });
+            }
+
+            if (openForgot) {
+                openForgot.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    // Reset back to email step each time
+                    document.getElementById('forgot-step-email').style.display = 'block';
+                    document.getElementById('forgot-step-success').style.display = 'none';
+                    const fi = document.getElementById('forgotEmail');
+                    if (fi) fi.value = '';
+                    showPane(signInPane, forgotPane);
+                });
+            }
+
+            function goBackToSignIn() {
+                showPane(forgotPane, signInPane);
+            }
+
+            if (backFromForgot) backFromForgot.addEventListener('click', (e) => { e.preventDefault(); goBackToSignIn(); });
+            if (backSuccess)   backSuccess.addEventListener('click',   (e) => { e.preventDefault(); goBackToSignIn(); });
+
+        })();
+
+        function handleForgotSubmit(e) {
+            e.preventDefault();
+            const email = document.getElementById('forgotEmail').value.trim();
+            if (!email) return;
+            // Show the email in the success message
+            document.getElementById('forgotEmailDisplay').textContent = email;
+            // Slide to success step
+            const emailStep   = document.getElementById('forgot-step-email');
+            const successStep = document.getElementById('forgot-step-success');
+            gsap.to(emailStep, {
+                opacity: 0, y: -10, duration: 0.25,
+                onComplete: () => {
+                    emailStep.style.display = 'none';
+                    successStep.style.display = 'block';
+                    gsap.fromTo(successStep,
+                        { opacity: 0, y: 10 },
+                        { opacity: 1, y: 0, duration: 0.35, ease: 'power2.out' }
+                    );
+                }
+            });
+        }
+    </script>
+</body>
+</html>
